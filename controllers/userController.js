@@ -36,6 +36,8 @@ exports.deleteUser = async (req,res)=>{
 exports.register = async (req,res)=>{
     try{
 
+        console.log("BODY:", req.body);
+
         const {name,email,password} = req.body;
 
         const hashedPassword = await bcrypt.hash(password,10);
@@ -46,11 +48,15 @@ exports.register = async (req,res)=>{
             password:hashedPassword
         });
 
-        await user.save();
+        const savedUser = await user.save();
+
+        console.log("SAVED USER:", savedUser);
 
         res.json({message:"User registered"});
+
     }
     catch(err){
+        console.log("ERROR:", err);
         res.status(500).json(err);
     }
 };
